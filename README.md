@@ -1,6 +1,6 @@
 <h1 align="center">OfflineTranslator</h1>
 
-<p align="center">Local Windows desktop translation assistant and OpenAI-compatible HTTP API with dual-engine GGUF inference, shared engineering glossaries, and persistent translation memory.</p>
+<p align="center"><b>Translate technical documents and engineering text locally on Windows: offline neural translation, shared glossaries, translation memory and a local OpenAI-compatible API.</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>

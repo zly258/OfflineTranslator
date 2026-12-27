@@ -1,6 +1,6 @@
 <h1 align="center">OfflineTranslator</h1>
 
-<p align="center">面向 Windows x64 的本地离线桌面翻译助手与 OpenAI 兼容 HTTP 服务，支持双引擎 GGUF 推理、共享工程术语库与持久化翻译记忆。</p>
+<p align="center"><b>工程文本无需上传云端即可翻译：Windows 离线神经翻译、工程术语库、翻译记忆及本地 OpenAI 兼容 API。</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>
