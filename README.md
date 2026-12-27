@@ -25,32 +25,19 @@ OfflineTranslator runs local neural translation completely offline on Windows x6
 
 ## Architecture
 
-```text
-┌──────────────────────────────────────────────────────────┐
-│      WPF Desktop UI / Local OpenAI HTTP API (:21894)     │
-└────────────────────────────┬─────────────────────────────┘
-                             │
-                             ▼
-                ┌────────────────────────┐
-                │   TranslationService   │
-                └─────┬──────┬──────┬────┘
-                      │      │      │
-         ┌────────────┘      │      └───────────────┐
-         ▼                   ▼                      ▼
-┌──────────────────┐ ┌──────────────────┐ ┌─────────────────────────┐
-│ GlossaryService  │ │TranslationMemory │ │ CompositeEngineFactory  │
-│  (CSV L1 Match)  │ │  (JSONL Cache)   │ │  (Model Format Router)  │
-└──────────────────┘ └──────────────────┘ └────────┬───────┬────────┘
-                                                   │       │
-                                    ┌──────────────┘       └──────────────┐
-                                    ▼                                     ▼
-                         ┌─────────────────────┐               ┌─────────────────────┐
-                         │     LLamaEngine     │               │     HyMtEngine      │
-                         │ (llama.cpp Native)  │               │  (Managed C# 2Bit)  │
-                         │ - Standard GGUF     │               │ - Hy-MT2 2Bit GGUF  │
-                         │ - Vulkan GPU / CPU  │               │ - CPU Execution     │
-                         │ - ThinkStreamFilter │               │ - No External DLLs  │
-                         └─────────────────────┘               └─────────────────────┘
+```mermaid
+flowchart TB
+    UI["WPF / local OpenAI API"]
+    Service["TranslationService"]
+    Glossary["Glossary and memory"]
+    Engine["CompositeEngineFactory"]
+    LLama["LLamaEngine / Vulkan or CPU"]
+    HY["HyMtEngine / managed CPU"]
+    UI --> Service
+    Service --> Glossary
+    Service --> Engine
+    Engine --> LLama
+    Engine --> HY
 ```
 
 ## Quick Install

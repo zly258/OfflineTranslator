@@ -25,32 +25,19 @@ OfflineTranslator 可在 Windows x64 上完全离线运行本地神经网络翻�
 
 ## 架构设计
 
-```text
-┌──────────────────────────────────────────────────────────┐
-│      WPF Desktop UI / Local OpenAI HTTP API (:21894)     │
-└────────────────────────────┬─────────────────────────────┘
-                             │
-                             ▼
-                ┌────────────────────────┐
-                │   TranslationService   │
-                └─────┬──────┬──────┬────┘
-                      │      │      │
-         ┌────────────┘      │      └───────────────┐
-         ▼                   ▼                      ▼
-┌──────────────────┐ ┌──────────────────┐ ┌─────────────────────────┐
-│ GlossaryService  │ │TranslationMemory │ │ CompositeEngineFactory  │
-│  (CSV L1 Match)  │ │  (JSONL Cache)   │ │  (Model Format Router)  │
-└──────────────────┘ └──────────────────┘ └────────┬───────┬────────┘
-                                                   │       │
-                                    ┌──────────────┘       └──────────────┐
-                                    ▼                                     ▼
-                         ┌─────────────────────┐               ┌─────────────────────┐
-                         │     LLamaEngine     │               │     HyMtEngine      │
-                         │ (llama.cpp Native)  │               │  (Managed C# 2Bit)  │
-                         │ - Standard GGUF     │               │ - Hy-MT2 2Bit GGUF  │
-                         │ - Vulkan GPU / CPU  │               │ - CPU Execution     │
-                         │ - ThinkStreamFilter │               │ - No External DLLs  │
-                         └─────────────────────┘               └─────────────────────┘
+```mermaid
+flowchart TB
+    UI["WPF / 本地 OpenAI API"]
+    Service["TranslationService"]
+    Glossary["术语库与翻译记忆"]
+    Engine["CompositeEngineFactory"]
+    LLama["LLamaEngine / Vulkan 或 CPU"]
+    HY["HyMtEngine / 托管 CPU"]
+    UI --> Service
+    Service --> Glossary
+    Service --> Engine
+    Engine --> LLama
+    Engine --> HY
 ```
 
 ## 快速安装
